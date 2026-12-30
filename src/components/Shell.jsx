@@ -11,7 +11,7 @@ const ICONS = {
 
 function Ico({ name, on }) {
   return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={on ? '#2A211C' : '#6B5F55'}
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={on ? '#2A1814' : '#6B4F49'}
          strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{ICONS[name]}</svg>
   )
 }
@@ -75,7 +75,7 @@ export function PageHead({ title, close = false }) {
     <div className="mb-3 flex items-center gap-3">
       <Link to={close ? '/' : -1} aria-label={close ? 'Fermer' : 'Retour'}
             className="flex h-[34px] w-[34px] items-center justify-center rounded-full border border-line bg-surf shadow-e1">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A211C" strokeWidth="2"
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A1814" strokeWidth="2"
              strokeLinecap="round" strokeLinejoin="round">
           {close ? <><path d="M6 6l12 12" /><path d="M18 6 6 18" /></> : <path d="M15 5 8 12l7 7" />}
         </svg>

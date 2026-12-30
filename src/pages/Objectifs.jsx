@@ -2,7 +2,7 @@ import { GOALS } from '../data'
 import { Screen } from '../components/motion'
 import Card, { Eyebrow } from '../components/Card'
 import { PageHead } from '../components/Shell'
-import { Affirmation } from '../components/widgets'
+import { PhotoWidget } from '../components/widgets'
 import { motion } from 'framer-motion'
 
 export default function Objectifs() {
@@ -38,7 +38,7 @@ export default function Objectifs() {
       <p className="text-[13px] leading-snug text-mut">
         Un objectif raté ne remet rien à zéro. La série compte les jours, pas la perfection.
       </p>
-      <Affirmation src="/widgets/grades.png" alt="I always get good grades" h={74} />
+      <PhotoWidget src="/widgets/grades.png" alt="I always get good grades" h={70} caption="Toujours de bonnes notes" tilt={-1.9} />
       <button className="mt-2 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-cream shadow-ed">
         Nouvel objectif
       </button>

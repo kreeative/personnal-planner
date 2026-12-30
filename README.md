@@ -33,3 +33,29 @@ link from Apple Music and add a line:
 ```
 
 The Musique page lists them all, and the first one is the featured card on the player.
+
+## Palette
+
+Brown and pink, taken from **Aissakee at Kreeative** (`kreeative/kreeative-`,
+`aissakee/style.css`), where her own comments name each value. The tokens live in
+`tailwind.config.js` and nothing else in the app hard-codes a colour.
+
+| token | value | her name |
+|---|---|---|
+| `cream` | `#FBF3EF` | `--cream`, the page |
+| `well` | `#F6F1E9` | `--paper`, cards |
+| `ink` | `#2A1814` | `--ink` |
+| `mut` | `#6B4F49` | `--ink-soft` |
+| `cocoa` | `#3B231F` | `--cocoa`, the dark ground |
+| `deep` | `#24130F` | `--cocoa-deep` |
+| `ondark` | `#CFB2AB` | `--fog` |
+| `rose` | `#D81B7F` | `--rose`, exact brand pink |
+| `pink` | `#FFC6DE` | `--pink` |
+| `accent` | `#CF1A7A` | `--rose`, 2% darker |
+
+Her `--rose` is 4.37:1 on cream, just under the 4.5:1 that small text needs. `accent`
+keeps the identical hue (328.3) two percent darker so 10-12px labels stay legible;
+`rose` holds her exact value for fills and display type. Every pairing used in the app
+was checked: the lowest is 4.58:1.
+
+Water stays blue. It is water.

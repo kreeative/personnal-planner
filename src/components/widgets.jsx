@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { WEEK, TASKS, GOALS, WATER, BUDGET, CYCLE, PLAYLIST } from '../data'
 import Card, { Eyebrow } from './Card'
@@ -45,7 +45,7 @@ export function TodayCard() {
           <span className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
             t.done ? 'bg-ink' : 'border-[1.5px] border-bordc'}`}>
             {t.done && (
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" strokeWidth="2.6"
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FBF3EF" strokeWidth="2.6"
                    strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg>
             )}
           </span>
@@ -138,10 +138,39 @@ export function CycleCard() {
   )
 }
 
-export function Affirmation({ src, alt, h = 36 }) {
+/* A photo pinned up with a strip of tape. Reads as an object on the page,
+   not as a loose image. The chin only appears when there is a caption. */
+export function PhotoWidget({ src, alt, caption, h = 72, tilt = -1.7, tape = 'pink' }) {
+  const reduce = useReducedMotion()
   return (
-    <motion.div variants={rise} className="py-0.5 text-center">
-      <img src={src} alt={alt} style={{ height: h }} className="mx-auto max-w-full object-contain" />
+    <motion.div variants={rise} className={`flex justify-center ${caption ? "py-1" : "py-0.5"}`}>
+      <motion.figure
+        initial={false}
+        style={{ rotate: reduce ? 0 : tilt }}
+        whileHover={reduce ? undefined : { rotate: 0, y: -3, scale: 1.02 }}
+        whileTap={reduce ? undefined : { scale: 0.99 }}
+        transition={{ type: 'spring', stiffness: 250, damping: 20 }}
+        className="relative m-0 inline-block rounded-[3px] bg-surf p-[6px] shadow-ed"
+      >
+        <img
+          src={`/ui/tape-${tape}.png`}
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          className="pointer-events-none absolute -top-[11px] left-1/2 w-[62px] -translate-x-1/2 -rotate-[4deg] select-none"
+        />
+        <img
+          src={src}
+          alt={alt}
+          style={{ height: h }}
+          className="block max-w-full rounded-[1px] object-cover ring-1 ring-line"
+        />
+        {caption && (
+          <figcaption className="mt-[7px] mb-[2px] px-1 text-center text-[10px] leading-[1.3] tracking-wide text-mut">
+            {caption}
+          </figcaption>
+        )}
+      </motion.figure>
     </motion.div>
   )
 }
@@ -149,7 +178,7 @@ export function Affirmation({ src, alt, h = 36 }) {
 export function Player({ wide = false }) {
   const p = PLAYLIST
   return (
-    <Card tone="plum" className={wide ? 'flex items-center gap-3.5 p-3.5' : 'p-3.5'}>
+    <Card tone="cocoa" className={wide ? 'flex items-center gap-3.5 p-3.5' : 'p-3.5'}>
       <div className={`flex shrink-0 items-center justify-center rounded-xl bg-cream/[.07] text-[9px] text-ondark
                        ${wide ? 'h-[118px] w-[118px]' : 'mb-3 h-[196px] w-full rounded-2xl'}`}>
         Pochette
@@ -168,18 +197,18 @@ export function Player({ wide = false }) {
         </div>
         <div className="mt-2.5 flex items-center gap-4">
           <button aria-label="Titre précédent" className="p-1">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FBF3EF" stroke="#FBF3EF" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M19 20 9 12l10-8z" /><path d="M5 5v14" /></svg>
           </button>
           <a href={p.url} target="_blank" rel="noreferrer"
              aria-label={`Ouvrir ${p.title} dans Apple Music`}
              className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-cream
                         transition-transform hover:scale-105 active:scale-95">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3B1A1E" stroke="#3B1A1E" strokeWidth="1.6"
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3B231F" stroke="#3B231F" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M7 4l13 8-13 8z" /></svg>
           </a>
           <button aria-label="Titre suivant" className="p-1">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FBF3EF" stroke="#FBF3EF" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M5 4l10 8-10 8z" /><path d="M19 5v14" /></svg>
           </button>
         </div>

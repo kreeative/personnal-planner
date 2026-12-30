@@ -4,16 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream:  '#FAF8F4',   // page
+        // Aissakee at Kreeative. Values taken from kreeative/kreeative-
+        // aissakee/style.css, where her own comments name each one.
+        cream:  '#FBF3EF',   // --cream    page
         surf:   '#FFFFFF',   // raised
-        well:   '#F0EDE8',   // card
-        line:   '#E4E0D9',   // hairline
-        bordc:  '#D6D1C8',
-        ink:    '#2A211C',   // text
-        mut:    '#6B5F55',   // secondary text
-        ondark: '#B8AC9E',
-        plum:   '#3B1A1E',   // player
-        accent: '#C8102E',   // her red
+        well:   '#F6F1E9',   // --paper    card
+        line:   '#E0D6D2',   // --line-light over cream
+        bordc:  '#D1C5C1',   // the same, stronger
+        ink:    '#2A1814',   // --ink      text on light
+        mut:    '#6B4F49',   // --ink-soft secondary text
+        ondark: '#CFB2AB',   // --fog      secondary text on cocoa
+        cocoa:  '#3B231F',   // --cocoa    the dark ground
+        deep:   '#24130F',   // --cocoa-deep
+        rose:   '#D81B7F',   // --rose     her exact brand pink, for fills and big type
+        pink:   '#FFC6DE',   // --pink     the soft one
+        // Her rose is 4.37:1 on cream, just under the 4.5 small text needs.
+        // Same hue (328.3), 2% darker, so 10-12px labels stay legible.
+        accent: '#CF1A7A',
         water:  { light: '#7FCDF2', mid: '#63BCEA', core: '#2E8FD0', deep: '#1A6AA9', edge: '#9FBCCD' },
       },
       fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },

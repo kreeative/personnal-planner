@@ -2,7 +2,7 @@ import { PROOFS } from '../data'
 import { Screen } from '../components/motion'
 import Card, { Eyebrow } from '../components/Card'
 import { PageHead } from '../components/Shell'
-import { Affirmation } from '../components/widgets'
+import { PhotoWidget } from '../components/widgets'
 import Folder from '../components/Folder'
 
 const PROJECTS = [
@@ -32,7 +32,7 @@ export default function Creation() {
         <Card key={p.date} tone={p.latest ? 'ink' : 'well'}
               className={`px-3.5 py-3 ${p.latest ? '!bg-accent' : ''}`}>
           <div className={`text-[14px] font-medium leading-snug ${p.latest ? 'text-cream' : 'text-ink'}`}>{p.text}</div>
-          <div className={`mt-1 text-[11px] uppercase tracking-wide ${p.latest ? 'text-cream/80' : 'text-mut'}`}>{p.date}</div>
+          <div className={`mt-1 text-[11px] uppercase tracking-wide ${p.latest ? 'text-cream' : 'text-mut'}`}>{p.date}</div>
         </Card>
       ))}
       <Card tone="well" className="flex px-3.5 py-3">
@@ -43,7 +43,7 @@ export default function Creation() {
           </div>
         ))}
       </Card>
-      <Affirmation src="/widgets/shepassed.jpg" alt="She passed" h={74} />
+      <PhotoWidget src="/widgets/shepassed.jpg" alt="She passed" h={70} caption="Elle a réussi" tilt={2} />
       <button className="mt-2 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-cream shadow-ed">
         Noter une preuve
       </button>

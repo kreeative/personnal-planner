@@ -3,7 +3,7 @@ import { SECTIONS } from '../data'
 import { Screen, rise } from '../components/motion'
 import Folder from '../components/Folder'
 import { PageHead } from '../components/Shell'
-import { Affirmation } from '../components/widgets'
+import { PhotoWidget } from '../components/widgets'
 import { motion } from 'framer-motion'
 
 export default function Menu() {
@@ -19,13 +19,13 @@ export default function Menu() {
                 <span className="block text-[15px] font-medium leading-tight">{s.label}</span>
                 <span className="block truncate text-[11px] text-mut">{s.sub}</span>
               </span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A4968A" strokeWidth="1.8"
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9C837C" strokeWidth="1.8"
                    strokeLinecap="round" strokeLinejoin="round"><path d="m9 5 7 7-7 7" /></svg>
             </Link>
           </motion.div>
         ))}
       </nav>
-      <div className="mt-auto pt-8"><Affirmation src="/widgets/academic.png" alt="Academic success" h={46} /></div>
+      <div className="mt-auto pt-8"><PhotoWidget src="/widgets/academic.png" alt="Academic success" h={44} caption="Réussite" tilt={1.5} /></div>
     </Screen>
   )
 }

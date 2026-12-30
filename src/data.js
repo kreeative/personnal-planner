@@ -36,6 +36,8 @@ export const PLAYLISTS = [
     url: 'https://music.apple.com/ca/playlist/hot-holly-baddie/pl.u-LdbqEpdt2Nm3xPg' },
   { id: 'lord', title: 'LORD', count: 41,
     url: 'https://music.apple.com/ca/playlist/lord/pl.u-AkAmPlyUxELb2eg' },
+  { id: 'pka', title: 'pka', count: 69,
+    url: 'https://music.apple.com/ca/playlist/pka/pl.u-AkAmPNbFxELb2eg' },
 ]
 
 // Celle mise en avant sur la carte lecteur.

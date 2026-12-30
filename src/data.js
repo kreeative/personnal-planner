@@ -40,6 +40,10 @@ export const PLAYLISTS = [
     url: 'https://music.apple.com/ca/playlist/pka/pl.u-AkAmPNbFxELb2eg' },
   { id: 'lovaaa', title: 'LOVAAA', count: 12,
     url: 'https://music.apple.com/ca/playlist/lovaaa/pl.u-leyl0JLfMWZ7jGm' },
+  { id: 'dekwale', title: 'DEKWALÉ', count: 4,
+    url: 'https://music.apple.com/ca/playlist/dekwal%C3%A9/pl.u-Ymb09W0Sg3bWPNB' },
+  { id: 'ahb', title: 'AHB', count: 12,
+    url: 'https://music.apple.com/ca/playlist/ahb/pl.u-leyl0Y6tMWZ7jGm' },
 ]
 
 // Celle mise en avant sur la carte lecteur.

@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-cream text-ink font-sans antialiased; margin: 0; }
+}
+
+@layer components {
+  /* the folder's shadow. The transform itself is framer's, in Folder.jsx. */
+  .folder-3d {
+    filter: drop-shadow(0 7px 9px rgba(42,33,28,.26)) drop-shadow(0 1px 2px rgba(42,33,28,.2));
+    transition: filter .36s cubic-bezier(.22,1,.36,1);
+  }
+  .folder-3d:hover {
+    filter: drop-shadow(0 12px 18px rgba(42,33,28,.3)) drop-shadow(0 2px 4px rgba(42,33,28,.22));
+  }
+  .no-bar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; }
+}

@@ -1,0 +1,186 @@
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { WEEK, TASKS, GOALS, WATER, BUDGET, CYCLE, PLAYLIST } from '../data'
+import Card, { Eyebrow } from './Card'
+import { rise, pop } from './motion'
+import { WaterRow } from './WaterGlass'
+
+export function WeekStrip() {
+  return (
+    <Card className="px-[13px] py-2.5">
+      <div className="mb-2 flex items-baseline justify-between">
+        <Eyebrow>La semaine</Eyebrow>
+        <div className="text-[11px] text-mut">17 sur 21</div>
+      </div>
+      <div className="flex gap-1.5">
+        {WEEK.map((d, i) => (
+          <div key={i} className={`flex-1 rounded-xl py-1.5 text-center ${d.today ? 'bg-ink' : 'bg-well'}`}>
+            <div className={`text-[9px] ${d.today ? 'text-cream' : 'text-mut'}`}>{d.d}</div>
+            <div className={`mt-px text-[15px] font-medium ${d.today ? 'text-cream' : 'text-ink'}`}>{d.n}</div>
+            <div className="mt-[5px] flex justify-center gap-[3px]">
+              {[0, 1, 2].map((k) => (
+                <span key={k} className={`h-1 w-1 rounded-full ${
+                  k < d.done ? (d.today ? 'bg-cream' : 'bg-mut') : (d.today ? 'bg-cream/30' : 'bg-line')}`} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  )
+}
+
+export function TodayCard() {
+  const done = TASKS.filter((t) => t.done).length
+  return (
+    <Card tone="well" className="px-3.5 py-2.5">
+      <div className="mb-1 flex items-center justify-between">
+        <Eyebrow>Aujourd&rsquo;hui</Eyebrow>
+        <motion.div variants={pop} className="rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-medium text-cream">
+          {done} sur {TASKS.length}
+        </motion.div>
+      </div>
+      {TASKS.map((t) => (
+        <div key={t.id} className="flex items-center gap-2.5 py-0.5">
+          <span className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
+            t.done ? 'bg-ink' : 'border-[1.5px] border-bordc'}`}>
+            {t.done && (
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FAF8F4" strokeWidth="2.6"
+                   strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg>
+            )}
+          </span>
+          <span className={`text-[13px] ${t.done ? 'text-mut line-through' : 'text-ink'}`}>{t.label}</span>
+        </div>
+      ))}
+    </Card>
+  )
+}
+
+export function WaterCard({ hero = false }) {
+  return (
+    <Card className="px-[13px] py-2.5">
+      <div className="mb-2 flex items-baseline justify-between">
+        <Eyebrow>Eau</Eyebrow>
+        <div className="text-[11px] text-mut">{WATER.drunk} sur {WATER.goal}</div>
+      </div>
+      <WaterRow drunk={WATER.drunk} goal={WATER.goal} hero={hero} />
+    </Card>
+  )
+}
+
+export function GoalBar({ done, total, i = 0 }) {
+  return (
+    <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-well">
+      <motion.div
+        className="h-full rounded-full bg-ink"
+        style={{ transformOrigin: 'left center' }}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.85, delay: 0.18 + i * 0.055, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="h-full rounded-full bg-ink" style={{ width: `${(done / total) * 100}%` }} />
+      </motion.div>
+    </div>
+  )
+}
+
+export function GoalsCard({ n = 2 }) {
+  const rows = GOALS.slice(0, n)
+  return (
+    <Card as="div" className="px-[13px] py-2.5">
+      <Link to="/objectifs" className="block">
+        <div className="flex items-baseline justify-between">
+          <Eyebrow>Objectifs</Eyebrow>
+          <div className="text-[11px] text-mut">{rows.length} actifs</div>
+        </div>
+        {rows.map((g, i) => (
+          <div key={g.id} className="mt-[5px]">
+            <div className="flex items-baseline justify-between gap-2">
+              <div className="text-[13px] font-medium leading-tight">{g.name.replace(' par jour', '').replace(' par semaine', '')}</div>
+              <div className="whitespace-nowrap text-[11px] text-mut">{g.done} / {g.total}</div>
+            </div>
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-well">
+                <motion.div className="h-full rounded-full bg-ink"
+                  initial={{ width: 0 }} animate={{ width: `${(g.done / g.total) * 100}%` }}
+                  transition={{ duration: 0.85, delay: 0.18 + i * 0.055, ease: [0.22, 1, 0.36, 1] }} />
+              </div>
+              <div className="whitespace-nowrap text-[10px] text-accent">{g.streak} j</div>
+            </div>
+          </div>
+        ))}
+      </Link>
+    </Card>
+  )
+}
+
+export function BudgetCard() {
+  return (
+    <Card tone="ink" className="relative overflow-hidden px-[15px] py-[11px]">
+      <Eyebrow onDark>Disponible aujourd&rsquo;hui</Eyebrow>
+      <div className="mt-1 text-[25px] font-medium leading-none">{BUDGET.today}</div>
+      <div className="mt-0.5 text-[10px] text-ondark">{BUDGET.left}</div>
+      <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen
+                       bg-gradient-to-r from-transparent via-white/[.13] to-transparent" />
+    </Card>
+  )
+}
+
+export function CycleCard() {
+  return (
+    <Card as="div" className="px-[13px] py-2.5">
+      <Link to="/sante" className="block">
+        <Eyebrow>Cycle</Eyebrow>
+        <div className="mt-1 text-sm font-medium">Jour {CYCLE.day}</div>
+        <div className="mt-px text-[11px] text-mut">{CYCLE.phase}, règles dans {CYCLE.nextIn} j</div>
+      </Link>
+    </Card>
+  )
+}
+
+export function Affirmation({ src, alt, h = 36 }) {
+  return (
+    <motion.div variants={rise} className="py-0.5 text-center">
+      <img src={src} alt={alt} style={{ height: h }} className="mx-auto max-w-full object-contain" />
+    </motion.div>
+  )
+}
+
+export function Player({ wide = false }) {
+  const p = PLAYLIST
+  return (
+    <Card tone="plum" className={wide ? 'flex items-center gap-3.5 p-3.5' : 'p-3.5'}>
+      <div className={`flex shrink-0 items-center justify-center rounded-xl bg-cream/[.07] text-[9px] text-ondark
+                       ${wide ? 'h-[118px] w-[118px]' : 'mb-3 h-[196px] w-full rounded-2xl'}`}>
+        Pochette
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="text-base font-medium leading-tight">{p.title}</div>
+        <div className="mt-0.5 text-[11px] text-ondark">{p.count} titres &middot; {p.length}</div>
+        <div className="mt-3">
+          <div className="h-1 overflow-hidden rounded-full bg-cream/[.18]">
+            <motion.div className="h-full rounded-full bg-cream" initial={{ width: 0 }}
+              animate={{ width: `${p.progress}%` }} transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} />
+          </div>
+          <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-ondark">
+            <span>{p.at}</span><span>{p.left}</span>
+          </div>
+        </div>
+        <div className="mt-2.5 flex items-center gap-4">
+          <button aria-label="Titre précédent" className="p-1">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
+                 strokeLinejoin="round"><path d="M19 20 9 12l10-8z" /><path d="M5 5v14" /></svg>
+          </button>
+          <button aria-label="Pause" className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-cream">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B1A1E" strokeWidth="2.4"
+                 strokeLinecap="round"><path d="M9 5v14" /><path d="M15 5v14" /></svg>
+          </button>
+          <button aria-label="Titre suivant" className="p-1">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
+                 strokeLinejoin="round"><path d="M5 4l10 8-10 8z" /><path d="M19 5v14" /></svg>
+          </button>
+        </div>
+      </div>
+    </Card>
+  )
+}

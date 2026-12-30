@@ -38,6 +38,8 @@ export const PLAYLISTS = [
     url: 'https://music.apple.com/ca/playlist/lord/pl.u-AkAmPlyUxELb2eg' },
   { id: 'pka', title: 'pka', count: 69,
     url: 'https://music.apple.com/ca/playlist/pka/pl.u-AkAmPNbFxELb2eg' },
+  { id: 'lovaaa', title: 'LOVAAA', count: 12,
+    url: 'https://music.apple.com/ca/playlist/lovaaa/pl.u-leyl0JLfMWZ7jGm' },
 ]
 
 // Celle mise en avant sur la carte lecteur.

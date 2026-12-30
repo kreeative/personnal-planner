@@ -23,6 +23,13 @@ Same stack as Rich & Friends, so the Supabase layer can be lifted across unchang
 One app, not two. Phone layout below `lg`, tablet layout at `lg` and up:
 the folder rail appears on the left and the preview splits into two columns.
 
-## To wire the playlist
+## Playlists
 
-Put the link in `PLAYLIST.url` in `src/data.js`. The button turns live on its own.
+Her Apple Music playlists live in `PLAYLISTS` in `src/data.js`. To add one, copy its
+link from Apple Music and add a line:
+
+```js
+{ id: 'slug', title: 'TITRE', count: 12, url: 'https://music.apple.com/...' },
+```
+
+The Musique page lists them all, and the first one is the featured card on the player.

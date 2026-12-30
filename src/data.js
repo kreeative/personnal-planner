@@ -30,17 +30,16 @@ export const GOALS = [
 
 export const WATER = { drunk: 5, goal: 8 }
 
-export const PLAYLIST = {
-  title: 'Pour écrire le matin', count: 24, length: '1 h 38',
-  at: '1:53', left: '-1:20', progress: 59,
-  // Set this to her playlist link and the button becomes live.
-  url: null,
-  next: [
-    { n: 1, title: 'Golden hour', artist: 'JVKE' },
-    { n: 2, title: 'Lovers rock', artist: 'TV Girl' },
-    { n: 3, title: 'Fleurs', artist: 'Alpha Wann' },
-  ],
-}
+// Ses playlists Apple Music. Pour en ajouter une: copier le lien et ajouter une ligne.
+export const PLAYLISTS = [
+  { id: 'hot-holly-baddie', title: 'HOT HOLLY BADDIE', count: 13,
+    url: 'https://music.apple.com/ca/playlist/hot-holly-baddie/pl.u-LdbqEpdt2Nm3xPg' },
+  { id: 'lord', title: 'LORD', count: 41,
+    url: 'https://music.apple.com/ca/playlist/lord/pl.u-AkAmPlyUxELb2eg' },
+]
+
+// Celle mise en avant sur la carte lecteur.
+export const PLAYLIST = { ...PLAYLISTS[0], at: '1:53', left: '-1:20', progress: 59 }
 
 export const MEALS = [
   { when: 'Matin', what: 'Gruau, banane, beurre d\u2019arachide', tag: 'Rassasiée' },

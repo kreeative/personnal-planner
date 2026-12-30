@@ -1,38 +1,51 @@
-import { PLAYLIST } from '../data'
-import { Screen } from '../components/motion'
+import { motion } from 'framer-motion'
+import { PLAYLISTS } from '../data'
+import { Screen, stagger, rise } from '../components/motion'
 import { PageHead } from '../components/Shell'
 import { Affirmation, Player } from '../components/widgets'
-import { Eyebrow } from '../components/Card'
+import Card, { Eyebrow } from '../components/Card'
 
 export default function Musique() {
   return (
     <Screen className="flex flex-col gap-2.5">
       <PageHead title="Musique" />
       <Player />
-      <Eyebrow>À suivre</Eyebrow>
-      {PLAYLIST.next.map((t) => (
-        <div key={t.n} className="flex items-center gap-3 py-1">
-          <span className="w-4 text-[12px] text-accent">{t.n}</span>
-          <span>
-            <span className="block text-[14px] font-medium leading-tight">{t.title}</span>
-            <span className="block text-[11px] text-mut">{t.artist}</span>
-          </span>
-        </div>
-      ))}
+
+      <Eyebrow>Mes playlists</Eyebrow>
+      <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col gap-2">
+        {PLAYLISTS.map((pl) => (
+          <motion.a
+            key={pl.id}
+            variants={rise}
+            href={pl.url}
+            target="_blank"
+            rel="noreferrer"
+            whileTap={{ scale: 0.985 }}
+            className="block rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <Card className="flex items-center gap-3 p-3 transition-shadow hover:shadow-e2">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-plum">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FAF8F4"
+                     strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 18V6l10-2v12" />
+                  <circle cx="6.5" cy="18" r="2.5" />
+                  <circle cx="16.5" cy="16" r="2.5" />
+                </svg>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[14px] font-medium leading-tight">{pl.title}</span>
+                <span className="block text-[11px] text-mut">{pl.count} titres &middot; Apple Music</span>
+              </span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8102E"
+                   strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Card>
+          </motion.a>
+        ))}
+      </motion.div>
+
       <Affirmation src="/widgets/gradesheet.jpg" alt="" h={58} />
-      <a
-        href={PLAYLIST.url || undefined}
-        target={PLAYLIST.url ? '_blank' : undefined}
-        rel="noreferrer"
-        aria-disabled={!PLAYLIST.url}
-        className={`mt-2 block w-full rounded-full py-3.5 text-center text-[15px] font-medium shadow-ed
-          ${PLAYLIST.url ? 'bg-ink text-cream' : 'cursor-not-allowed bg-ink/40 text-cream/70'}`}
-      >
-        Ouvrir la playlist
-      </a>
-      {!PLAYLIST.url && (
-        <p className="text-center text-[11px] text-mut">Ajoute le lien de la playlist dans data.js pour activer ce bouton.</p>
-      )}
     </Screen>
   )
 }

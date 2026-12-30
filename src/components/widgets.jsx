@@ -156,7 +156,7 @@ export function Player({ wide = false }) {
       </div>
       <div className="min-w-0 flex-1">
         <div className="text-base font-medium leading-tight">{p.title}</div>
-        <div className="mt-0.5 text-[11px] text-ondark">{p.count} titres &middot; {p.length}</div>
+        <div className="mt-0.5 text-[11px] text-ondark">{p.count} titres &middot; Apple Music</div>
         <div className="mt-3">
           <div className="h-1 overflow-hidden rounded-full bg-cream/[.18]">
             <motion.div className="h-full rounded-full bg-cream" initial={{ width: 0 }}
@@ -171,10 +171,13 @@ export function Player({ wide = false }) {
             <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M19 20 9 12l10-8z" /><path d="M5 5v14" /></svg>
           </button>
-          <button aria-label="Pause" className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-cream">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B1A1E" strokeWidth="2.4"
-                 strokeLinecap="round"><path d="M9 5v14" /><path d="M15 5v14" /></svg>
-          </button>
+          <a href={p.url} target="_blank" rel="noreferrer"
+             aria-label={`Ouvrir ${p.title} dans Apple Music`}
+             className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-cream
+                        transition-transform hover:scale-105 active:scale-95">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3B1A1E" stroke="#3B1A1E" strokeWidth="1.6"
+                 strokeLinejoin="round"><path d="M7 4l13 8-13 8z" /></svg>
+          </a>
           <button aria-label="Titre suivant" className="p-1">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="#FAF8F4" stroke="#FAF8F4" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M5 4l10 8-10 8z" /><path d="M19 5v14" /></svg>

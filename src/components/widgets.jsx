@@ -1,8 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { WEEK, TASKS, GOALS, WATER, BUDGET, CYCLE, PLAYLIST } from '../data'
 import Card, { Eyebrow } from './Card'
-import { rise, pop } from './motion'
+import { pop } from './motion'
 import { WaterRow } from './WaterGlass'
 
 export function WeekStrip() {
@@ -135,43 +135,6 @@ export function CycleCard() {
         <div className="mt-px text-[11px] text-mut">{CYCLE.phase}, règles dans {CYCLE.nextIn} j</div>
       </Link>
     </Card>
-  )
-}
-
-/* A photo pinned up with a strip of tape. Reads as an object on the page,
-   not as a loose image. The chin only appears when there is a caption. */
-export function PhotoWidget({ src, alt, caption, h = 72, tilt = -1.7, tape = 'pink' }) {
-  const reduce = useReducedMotion()
-  return (
-    <motion.div variants={rise} className={`flex justify-center ${caption ? "py-1" : "py-0.5"}`}>
-      <motion.figure
-        initial={false}
-        style={{ rotate: reduce ? 0 : tilt }}
-        whileHover={reduce ? undefined : { rotate: 0, y: -3, scale: 1.02 }}
-        whileTap={reduce ? undefined : { scale: 0.99 }}
-        transition={{ type: 'spring', stiffness: 250, damping: 20 }}
-        className="relative m-0 inline-block rounded-[3px] bg-surf p-[6px] shadow-ed"
-      >
-        <img
-          src={`/ui/tape-${tape}.png`}
-          alt=""
-          aria-hidden="true"
-          draggable="false"
-          className="pointer-events-none absolute -top-[11px] left-1/2 w-[62px] -translate-x-1/2 -rotate-[4deg] select-none"
-        />
-        <img
-          src={src}
-          alt={alt}
-          style={{ height: h }}
-          className="block max-w-full rounded-[1px] object-cover ring-1 ring-line"
-        />
-        {caption && (
-          <figcaption className="mt-[7px] mb-[2px] px-1 text-center text-[10px] leading-[1.3] tracking-wide text-mut">
-            {caption}
-          </figcaption>
-        )}
-      </motion.figure>
-    </motion.div>
   )
 }
 

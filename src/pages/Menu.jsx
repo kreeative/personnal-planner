@@ -3,7 +3,6 @@ import { SECTIONS } from '../data'
 import { Screen, rise } from '../components/motion'
 import Folder from '../components/Folder'
 import { PageHead } from '../components/Shell'
-import { PhotoWidget } from '../components/widgets'
 import { motion } from 'framer-motion'
 
 export default function Menu() {
@@ -25,7 +24,6 @@ export default function Menu() {
           </motion.div>
         ))}
       </nav>
-      <div className="mt-auto pt-8"><PhotoWidget src="/widgets/academic.png" alt="Academic success" h={44} caption="Réussite" tilt={1.5} /></div>
     </Screen>
   )
 }

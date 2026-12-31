@@ -2,7 +2,6 @@ import { MEALS, WEEK } from '../data'
 import { Screen } from '../components/motion'
 import Card, { Eyebrow } from '../components/Card'
 import { PageHead } from '../components/Shell'
-import { PhotoWidget } from '../components/widgets'
 import { motion } from 'framer-motion'
 
 export default function Cuisine() {
@@ -53,7 +52,6 @@ export default function Cuisine() {
           Les soirs sont les mieux planifiés. Les midis, beaucoup moins.
         </div>
       </Card>
-      <PhotoWidget src="/widgets/passed.png" alt="I passed on my first attempt" h={54} caption="Du premier coup" tilt={-1.5} />
       <button className="mt-2 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-cream shadow-ed">
         Ajouter un repas
       </button>

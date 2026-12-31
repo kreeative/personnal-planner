@@ -2,7 +2,6 @@ import { PROOFS } from '../data'
 import { Screen } from '../components/motion'
 import Card, { Eyebrow } from '../components/Card'
 import { PageHead } from '../components/Shell'
-import { PhotoWidget } from '../components/widgets'
 import Folder from '../components/Folder'
 
 const PROJECTS = [
@@ -43,7 +42,6 @@ export default function Creation() {
           </div>
         ))}
       </Card>
-      <PhotoWidget src="/widgets/shepassed.jpg" alt="She passed" h={70} caption="Elle a réussi" tilt={2} />
       <button className="mt-2 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-cream shadow-ed">
         Noter une preuve
       </button>

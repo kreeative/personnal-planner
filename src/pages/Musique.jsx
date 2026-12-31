@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { PLAYLISTS } from '../data'
 import { Screen, stagger, rise } from '../components/motion'
 import { PageHead } from '../components/Shell'
-import { PhotoWidget, Player } from '../components/widgets'
+import { Player } from '../components/widgets'
 import Card, { Eyebrow } from '../components/Card'
 
 export default function Musique() {
@@ -45,7 +45,6 @@ export default function Musique() {
         ))}
       </motion.div>
 
-      <PhotoWidget src="/widgets/gradesheet.jpg" alt="Relevé de notes" h={56} caption="100, 100, 99, 99" tilt={-1.6} />
     </Screen>
   )
 }

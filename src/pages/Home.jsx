@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { SECTIONS } from '../data'
 import { Screen } from '../components/motion'
 import { FolderDock } from '../components/Folder'
-import { WeekStrip, TodayCard, WaterCard, GoalsCard, BudgetCard, CycleCard, PhotoWidget, Player } from '../components/widgets'
+import { WeekStrip, TodayCard, WaterCard, GoalsCard, BudgetCard, CycleCard, Player } from '../components/widgets'
 import { motion } from 'framer-motion'
 import { rise } from '../components/motion'
 
@@ -25,7 +25,6 @@ export default function Home() {
         Bonjour Anne-Kelly.
       </motion.h1>
 
-      <PhotoWidget src="/widgets/2027.png" alt="2027 is my year" h={26} tilt={-1.4} />
 
       {/* her folders, on the home screen */}
       <motion.div variants={rise} className="lg:hidden">

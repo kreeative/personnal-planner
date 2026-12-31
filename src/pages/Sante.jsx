@@ -2,7 +2,6 @@ import { CYCLE, WATER } from '../data'
 import { Screen } from '../components/motion'
 import Card, { Eyebrow } from '../components/Card'
 import { PageHead } from '../components/Shell'
-import { PhotoWidget } from '../components/widgets'
 import { WaterRow } from '../components/WaterGlass'
 
 export default function Sante() {
@@ -52,7 +51,6 @@ export default function Sante() {
       <p className="text-[13px] leading-snug text-mut">
         Rien ici n&rsquo;est partagé. Le cycle et le sommeil ne sortent pas de ton appareil.
       </p>
-      <PhotoWidget src="/widgets/thisyear.png" alt="This year is my year" h={56} caption="Cette année est la mienne" tilt={1.7} />
       <button className="mt-2 w-full rounded-full bg-ink py-3.5 text-[15px] font-medium text-cream shadow-ed">
         Noter quelque chose
       </button>

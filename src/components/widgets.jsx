@@ -45,7 +45,7 @@ export function TodayCard() {
           <span className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
             t.done ? 'bg-ink' : 'border-[1.5px] border-bordc'}`}>
             {t.done && (
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FBF3EF" strokeWidth="2.6"
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FDD8E5" strokeWidth="2.6"
                    strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4 10-10" /></svg>
             )}
           </span>
@@ -197,7 +197,7 @@ export function Player({ wide = false }) {
         </div>
         <div className="mt-2.5 flex items-center gap-4">
           <button aria-label="Titre précédent" className="p-1">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FBF3EF" stroke="#FBF3EF" strokeWidth="1.6"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FDD8E5" stroke="#FDD8E5" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M19 20 9 12l10-8z" /><path d="M5 5v14" /></svg>
           </button>
           <a href={p.url} target="_blank" rel="noreferrer"
@@ -208,7 +208,7 @@ export function Player({ wide = false }) {
                  strokeLinejoin="round"><path d="M7 4l13 8-13 8z" /></svg>
           </a>
           <button aria-label="Titre suivant" className="p-1">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FBF3EF" stroke="#FBF3EF" strokeWidth="1.6"
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#FDD8E5" stroke="#FDD8E5" strokeWidth="1.6"
                  strokeLinejoin="round"><path d="M5 4l10 8-10 8z" /><path d="M19 5v14" /></svg>
           </button>
         </div>

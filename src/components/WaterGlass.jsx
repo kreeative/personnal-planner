@@ -1,47 +1,77 @@
+import { useId } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 /**
- * A tumbler that fills with blue water when it comes on screen.
- * The waterline is a row of curves that drifts sideways, so the surface keeps moving.
+ * A tumbler, drawn as SVG so it has a real elliptical rim and a rounded base.
+ * The water rises into it, and its surface bobs.
+ *
+ * Interior runs from TOP to BOT in viewBox units; the water is clipped to it,
+ * so the meniscus ellipse can overhang and still be cut to the glass walls.
  */
-const SHAPE = 'polygon(4% 0, 96% 0, 89% 86%, 82% 99%, 18% 99%, 11% 86%)'
+const TOP = 5.6
+const BOT = 48
+const SPAN = BOT - TOP
+
+const BODY = 'M4.5 5 C5 20 6.8 38 8.2 43.4 C9 46.6 13.4 49.5 20 49.5 '
+           + 'C26.6 49.5 31 46.6 31.8 43.4 C33.2 38 35 20 35.5 5 Z'
+const INNER = 'M6.2 5.2 C6.7 20 8.4 37.6 9.6 42.7 C10.3 45.5 14.2 47.9 20 47.9 '
+            + 'C25.8 47.9 29.7 45.5 30.4 42.7 C31.6 37.6 33.3 20 33.8 5.2 Z'
 
 export default function WaterGlass({ w = 26, h = 31, level = 0.76, delay = 0, full = true }) {
   const still = useReducedMotion()
+  const uid = useId().replace(/:/g, '')
+  const waterH = level * SPAN
+  const waterY = BOT - waterH
+
   return (
-    <span
-      className="relative inline-block shrink-0"
-      style={{
-        width: w, height: h, clipPath: SHAPE,
-        background: 'linear-gradient(150deg, rgba(255,255,255,.97), rgba(219,233,242,.6))',
-        filter:
-          'drop-shadow(0 0 .75px #9FBCCD) drop-shadow(0 0 .75px rgba(159,188,205,.75)) drop-shadow(0 5px 7px rgba(28,74,112,.2))',
-      }}
-      aria-hidden
+    <svg
+      viewBox="0 0 40 54" width={w} height={h} aria-hidden="true"
+      className="shrink-0 overflow-visible"
+      style={{ filter: 'drop-shadow(0 4px 6px rgba(28,74,112,.18))' }}
     >
+      <defs>
+        <clipPath id={`in${uid}`}><path d={INNER} /></clipPath>
+        <linearGradient id={`gl${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity=".96" />
+          <stop offset="1" stopColor="#DCE9F1" stopOpacity=".62" />
+        </linearGradient>
+        <linearGradient id={`wa${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#6FC4EE" />
+          <stop offset="0.5" stopColor="#2E8FD0" />
+          <stop offset="1" stopColor="#17639F" />
+        </linearGradient>
+      </defs>
+
+      {/* the glass itself */}
+      <path d={BODY} fill={`url(#gl${uid})`} />
+      <ellipse cx="20" cy="5" rx="15.5" ry="3.2" fill={`url(#gl${uid})`} />
+
+      {/* the water, clipped to the interior so it can never escape the walls */}
       {full && (
-        <motion.i
-          className="absolute inset-x-0 bottom-0 block"
-          initial={{ height: still ? `${level * 100}%` : 0 }}
-          animate={{ height: `${level * 100}%` }}
-          transition={{ duration: 1.1, delay, ease: [0.34, 1.02, 0.4, 1] }}
-          style={{ background: 'linear-gradient(180deg, #63BCEA, #2E8FD0 52%, #1A6AA9)' }}
+        <motion.g
+          clipPath={`url(#in${uid})`}
+          initial={{ y: still ? 0 : waterH }}
+          animate={{ y: 0 }}
+          transition={{ duration: 1.05, delay, ease: [0.34, 1.02, 0.4, 1] }}
         >
-          <i
-            className="absolute -top-[3px] left-[-50%] h-1.5 w-[220%] animate-wave"
-            style={{
-              background:
-                'radial-gradient(ellipse 11px 4px at 11px 3px, #7FCDF2 62%, transparent 63%) 0 0/22px 6px repeat-x',
-            }}
+          <rect x="2" y={waterY} width="36" height={waterH + 3} fill={`url(#wa${uid})`} />
+          <motion.ellipse
+            cx="20" rx="15.5" ry="1.6" fill="#8FD6F7"
+            initial={{ cy: waterY }}
+            animate={still ? { cy: waterY } : { cy: [waterY - 0.5, waterY + 0.5, waterY - 0.5] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut', delay }}
           />
-        </motion.i>
+        </motion.g>
       )}
+
+      {/* rim, drawn over the water so the glass reads as open at the top */}
+      <ellipse cx="20" cy="5" rx="15.5" ry="3.2" fill="none" stroke="#9FBCCD" strokeWidth="1.1" />
+      <path d={BODY} fill="none" stroke="#9FBCCD" strokeWidth="1.1" strokeLinejoin="round" />
+
       {/* the shine down the side */}
-      <i
-        className="absolute left-[16%] top-[10%] h-[54%] w-[12%] rounded-full"
-        style={{ background: 'linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.06))' }}
-      />
-    </span>
+      <path d="M10.2 9 C10.6 19 11.6 31 12.4 38" fill="none" stroke="#FFFFFF"
+            strokeOpacity=".85" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
   )
 }
 

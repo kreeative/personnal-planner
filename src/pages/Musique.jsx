@@ -25,7 +25,7 @@ export default function Musique() {
           >
             <Card className="flex items-center gap-3 p-3 transition-shadow hover:shadow-e2">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cocoa">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FBF3EF"
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FDD8E5"
                      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 18V6l10-2v12" />
                   <circle cx="6.5" cy="18" r="2.5" />
@@ -36,7 +36,7 @@ export default function Musique() {
                 <span className="block truncate text-[14px] font-medium leading-tight">{pl.title}</span>
                 <span className="block text-[11px] text-mut">{pl.count} titres &middot; Apple Music</span>
               </span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#CF1A7A"
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#BD186F"
                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" />
               </svg>

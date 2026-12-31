@@ -6,11 +6,12 @@ export default {
       colors: {
         // Aissakee at Kreeative. Values taken from kreeative/kreeative-
         // aissakee/style.css, where her own comments name each one.
-        cream:  '#FBF3EF',   // --cream    page
+        cream:  '#FDD8E5',   // the page: her --pink lightened toward --cream
         surf:   '#FFFFFF',   // raised
-        well:   '#F6F1E9',   // --paper    card
-        line:   '#E0D6D2',   // --line-light over cream
-        bordc:  '#D1C5C1',   // the same, stronger
+        well:   '#FFF8FB',   // card, lifts off the pink ground
+        paper:  '#F6F1E9',   // --paper, kept for warm surfaces
+        line:   '#E2BFC9',   // --line-light over the pink ground
+        bordc:  '#D2B0B9',   // the same, stronger
         ink:    '#2A1814',   // --ink      text on light
         mut:    '#6B4F49',   // --ink-soft secondary text
         ondark: '#CFB2AB',   // --fog      secondary text on cocoa
@@ -18,9 +19,9 @@ export default {
         deep:   '#24130F',   // --cocoa-deep
         rose:   '#D81B7F',   // --rose     her exact brand pink, for fills and big type
         pink:   '#FFC6DE',   // --pink     the soft one
-        // Her rose is 4.37:1 on cream, just under the 4.5 small text needs.
-        // Same hue (328.3), 2% darker, so 10-12px labels stay legible.
-        accent: '#CF1A7A',
+        // Her rose is 3.68:1 on the pink ground, under the 4.5 small text needs.
+        // Same hue (328.3), 6% darker: 4.58 on the page, 5.70 on a card.
+        accent: '#BD186F',
         water:  { light: '#7FCDF2', mid: '#63BCEA', core: '#2E8FD0', deep: '#1A6AA9', edge: '#9FBCCD' },
       },
       fontFamily: { sans: ['Poppins', 'system-ui', 'sans-serif'] },

@@ -42,9 +42,8 @@ Brown and pink, taken from **Aissakee at Kreeative** (`kreeative/kreeative-`,
 
 | token | value | her name |
 |---|---|---|
-| `cream` | `#FDD8E5` | the page: her `--pink` lightened toward `--cream` |
-| `well` | `#FFF8FB` | cards, lifting off the pink ground |
-| `paper` | `#F6F1E9` | `--paper`, kept for warm surfaces |
+| `cream` | `#FBF3EF` | `--cream`, the page |
+| `well` | `#F6F1E9` | `--paper`, cards |
 | `ink` | `#2A1814` | `--ink` |
 | `mut` | `#6B4F49` | `--ink-soft` |
 | `cocoa` | `#3B231F` | `--cocoa`, the dark ground |
@@ -52,11 +51,11 @@ Brown and pink, taken from **Aissakee at Kreeative** (`kreeative/kreeative-`,
 | `ondark` | `#CFB2AB` | `--fog` |
 | `rose` | `#D81B7F` | `--rose`, exact brand pink |
 | `pink` | `#FFC6DE` | `--pink` |
-| `accent` | `#BD186F` | `--rose`, 6% darker |
+| `accent` | `#CF1A7A` | `--rose`, 2% darker |
 
-On a pink ground her `--rose` falls to 3.68:1, under the 4.5:1 that small text needs.
-`accent` keeps the identical hue (328.3) six percent darker, so 10-12px labels stay
-legible; `rose` holds her exact value for fills and display type. Every pairing used
-in the app was checked: the lowest is 4.58:1, nothing fails.
+Her `--rose` is 4.37:1 on cream, just under the 4.5:1 that small text needs. `accent`
+keeps the identical hue (328.3) two percent darker so 10-12px labels stay legible;
+`rose` holds her exact value for fills and display type. Every pairing used in the app
+was checked: the lowest is 4.58:1, nothing fails.
 
 Water stays blue. It is water.
